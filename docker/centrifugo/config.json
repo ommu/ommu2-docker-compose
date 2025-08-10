@@ -1,0 +1,7 @@
+{
+  "token_hmac_secret_key": "sample",
+  "admin_password": "sample",
+  "admin_secret": "sample",
+  "api_key": "sample",
+  "allowed_origins": []
+}

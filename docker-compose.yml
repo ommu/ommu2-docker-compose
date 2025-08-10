@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Service untuk PHP & Apache
+  app:
+    container_name: app
+    build:
+      context: .
+      dockerfile: ./docker/php/Dockerfile
+    ports:
+      # Port 8080 di host akan mengarah ke port 80 (Frontend) di container
+      - "8080:80"
+      # Port 8081 di host akan mengarah ke port 81 (Backend) di container
+      - "8081:81"
+    volumes:
+      # Sinkronisasi seluruh folder siks-web-app ke /var/www/html di container
+      # Ini membuat folder 'frontend' dan 'backend' tersedia di dalam container
+      - ../app:/var/www/html
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - ommu-network
+
+  # Service untuk Database MariaDB
+  db:
+    image: mariadb:10.11
+    container_name: db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_ganti_dengan_yang_aman
+      MYSQL_DATABASE: ommudb
+      MYSQL_USER: ommuuser
+      MYSQL_PASSWORD: password_ganti_dengan_yang_aman
+    volumes:
+      - ../db_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - ommu-network
+
+  # Service untuk Centrifugo Websocket
+  centrifugo:
+    image: centrifugo/centrifugo:v5.4
+    container_name: centrifugo
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./docker/centrifugo:/centrifugo
+    command: centrifugo -c config.json
+    restart: unless-stopped
+    networks:
+      - ommu-network
+
+networks:
+  ommu-network:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local
