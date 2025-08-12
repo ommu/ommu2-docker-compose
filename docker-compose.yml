@@ -13,7 +13,7 @@ services:
       # Port 8081 di host akan mengarah ke port 81 (Backend) di container
       - "8081:81"
     volumes:
-      # Sinkronisasi seluruh folder siks-web-app ke /var/www/html di container
+      # Sinkronisasi seluruh folder ommu-web-app ke /var/www/html di container
       # Ini membuat folder 'frontend' dan 'backend' tersedia di dalam container
       - ../app:/var/www/html
     depends_on:
