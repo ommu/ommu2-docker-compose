@@ -12,6 +12,9 @@ RUN apt-get update && apt-get install -y \
 # Tambahkan port 81 ke konfigurasi utama Apache
 RUN echo "Listen 81" >> /etc/apache2/ports.conf
 
+# Tambahkan port 82 ke konfigurasi utama Apache
+RUN echo "Listen 82" >> /etc/apache2/ports.conf
+
 # Set ServerName global untuk mencegah error AH00558
 RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 

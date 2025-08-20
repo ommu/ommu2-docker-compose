@@ -12,13 +12,15 @@ services:
       - "8080:80"
       # Port 8081 di host akan mengarah ke port 81 (Backend) di container
       - "8081:81"
+      # Port 8022 di host akan mengarah ke port 82 (Public) di container
+      - "8082:82"
     volumes:
       # Sinkronisasi seluruh folder ommu-web-app ke /var/www/html di container
       # Ini membuat folder 'frontend' dan 'backend' tersedia di dalam container
       - ../app:/var/www/html
     depends_on:
       - db
-    restart: unless-stopped
+    restart: always
     networks:
       - ommu-network
 
@@ -35,7 +37,7 @@ services:
       MYSQL_PASSWORD: password_ganti_dengan_yang_aman
     volumes:
       - ../db_data:/var/lib/mysql
-    restart: unless-stopped
+    restart: always
     networks:
       - ommu-network
 
@@ -48,7 +50,7 @@ services:
     volumes:
       - ./docker/centrifugo:/centrifugo
     command: centrifugo -c config.json
-    restart: unless-stopped
+    restart: always
     networks:
       - ommu-network
 
